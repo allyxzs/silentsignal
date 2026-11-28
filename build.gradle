@@ -1,0 +1,30 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.silentsignal'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+application {
+    mainClass.set('com.silentsignal.core.App')
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'be.tarsos.dsp:TarsosDSP:2.5'
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.78'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+}
+
+test {
+    useJUnitPlatform()
+}

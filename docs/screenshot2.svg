@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="Segoe UI, Inter, sans-serif">
+  <rect width="960" height="640" fill="#0b0e1a"/>
+  <rect x="0" y="0" width="960" height="44" fill="#0a0d18"/>
+  <circle cx="24" cy="22" r="6" fill="#ff5f57"/><circle cx="44" cy="22" r="6" fill="#febc2e"/><circle cx="64" cy="22" r="6" fill="#28c840"/>
+  <text x="480" y="28" fill="#8892b0" font-size="14" text-anchor="middle">SilentSignal — Visualizador de Frequências</text>
+
+  <text x="60" y="100" fill="#e6edf3" font-size="24" font-weight="700">Espectro em tempo real</text>
+  <text x="60" y="124" fill="#5c6784" font-size="13">FFT 1024 · janela Hanning · 44.1 kHz · picos detectados nas bandas de demodulação</text>
+
+  <!-- spectrum frame -->
+  <rect x="60" y="146" width="840" height="300" rx="12" fill="#0d1323" stroke="#1f2a48"/>
+  <!-- grid -->
+  <g stroke="#161f36" stroke-width="1">
+    <line x1="60" y1="196" x2="900" y2="196"/><line x1="60" y1="246" x2="900" y2="246"/>
+    <line x1="60" y1="296" x2="900" y2="296"/><line x1="60" y1="346" x2="900" y2="346"/>
+    <line x1="60" y1="396" x2="900" y2="396"/>
+    <line x1="228" y1="146" x2="228" y2="446"/><line x1="396" y1="146" x2="396" y2="446"/>
+    <line x1="564" y1="146" x2="564" y2="446"/><line x1="732" y1="146" x2="732" y2="446"/>
+  </g>
+  <!-- bars -->
+  <g fill="#1b2440">
+    <rect x="72" y="380" width="10" height="66"/><rect x="88" y="402" width="10" height="44"/><rect x="104" y="360" width="10" height="86"/>
+    <rect x="120" y="420" width="10" height="26"/><rect x="136" y="392" width="10" height="54"/><rect x="152" y="410" width="10" height="36"/>
+    <rect x="168" y="376" width="10" height="70"/><rect x="184" y="414" width="10" height="32"/><rect x="200" y="396" width="10" height="50"/>
+    <rect x="248" y="386" width="10" height="60"/><rect x="264" y="412" width="10" height="34"/><rect x="280" y="370" width="10" height="76"/>
+    <rect x="296" y="424" width="10" height="22"/><rect x="312" y="392" width="10" height="54"/><rect x="328" y="418" width="10" height="28"/>
+    <rect x="344" y="380" width="10" height="66"/><rect x="360" y="404" width="10" height="42"/><rect x="376" y="396" width="10" height="50"/>
+    <rect x="416" y="390" width="10" height="56"/><rect x="432" y="414" width="10" height="32"/><rect x="448" y="372" width="10" height="74"/>
+    <rect x="464" y="420" width="10" height="26"/><rect x="480" y="400" width="10" height="46"/><rect x="496" y="386" width="10" height="60"/>
+    <rect x="512" y="410" width="10" height="36"/><rect x="528" y="394" width="10" height="52"/><rect x="544" y="416" width="10" height="30"/>
+    <rect x="584" y="404" width="10" height="42"/><rect x="600" y="390" width="10" height="56"/><rect x="616" y="416" width="10" height="30"/>
+    <rect x="632" y="378" width="10" height="68"/><rect x="648" y="408" width="10" height="38"/><rect x="664" y="392" width="10" height="54"/>
+    <rect x="680" y="418" width="10" height="28"/><rect x="696" y="400" width="10" height="46"/>
+    <rect x="752" y="406" width="10" height="40"/><rect x="768" y="388" width="10" height="58"/><rect x="784" y="414" width="10" height="32"/>
+    <rect x="800" y="398" width="10" height="48"/><rect x="816" y="420" width="10" height="26"/><rect x="832" y="392" width="10" height="54"/>
+    <rect x="848" y="410" width="10" height="36"/><rect x="864" y="402" width="10" height="44"/><rect x="880" y="418" width="10" height="28"/>
+  </g>
+  <!-- FSK peaks -->
+  <rect x="268" y="212" width="14" height="234" fill="#e94560" opacity="0.85"/>
+  <rect x="452" y="252" width="14" height="194" fill="#ff7a59" opacity="0.85"/>
+  <line x1="60" y1="446" x2="900" y2="446" stroke="#273356"/>
+  <text x="275" y="204" fill="#e94560" font-size="12" text-anchor="middle" font-weight="700">1200 Hz · bit 0</text>
+  <text x="459" y="244" fill="#ff7a59" font-size="12" text-anchor="middle" font-weight="700">2200 Hz · bit 1</text>
+
+  <!-- axis labels -->
+  <g fill="#5c6784" font-size="11" text-anchor="middle">
+    <text x="60" y="466">0</text><text x="228" y="466">500</text><text x="396" y="466">1k</text>
+    <text x="564" y="466">1.5k</text><text x="732" y="466">2k</text><text x="900" y="466">2.5k Hz</text>
+  </g>
+
+  <!-- stat cards -->
+  <g font-size="13">
+    <rect x="60" y="492" width="196" height="110" rx="12" fill="#101728" stroke="#1f2a48"/>
+    <text x="80" y="518" fill="#5c6784" font-size="11">PICO DOMINANTE</text>
+    <text x="80" y="550" fill="#e94560" font-size="28" font-weight="700">2 204 Hz</text>
+    <text x="80" y="578" fill="#8892b0">bit = 1 · confiança 0.94</text>
+
+    <rect x="272" y="492" width="196" height="110" rx="12" fill="#101728" stroke="#1f2a48"/>
+    <text x="292" y="518" fill="#5c6784" font-size="11">SNR ESTIMADO</text>
+    <text x="292" y="550" fill="#7ce38b" font-size="28" font-weight="700">21.8 dB</text>
+    <text x="292" y="578" fill="#8892b0">canal limpo</text>
+
+    <rect x="484" y="492" width="196" height="110" rx="12" fill="#101728" stroke="#1f2a48"/>
+    <text x="504" y="518" fill="#5c6784" font-size="11">BITS RECEBIDOS</text>
+    <text x="504" y="550" fill="#e6edf3" font-size="28" font-weight="700">2 016</text>
+    <text x="504" y="578" fill="#8892b0">252 bytes · 0 erros</text>
+
+    <rect x="696" y="492" width="204" height="110" rx="12" fill="#101728" stroke="#1f2a48"/>
+    <text x="716" y="518" fill="#5c6784" font-size="11">INTEGRIDADE</text>
+    <text x="716" y="550" fill="#7ce38b" font-size="28" font-weight="700">CRC OK ✓</text>
+    <text x="716" y="578" fill="#8892b0">SHA-256 conferido</text>
+  </g>
+</svg>

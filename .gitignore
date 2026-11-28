@@ -1,0 +1,13 @@
+target/
+*.class
+*.jar
+*.aar
+*.apk
+.idea/
+*.iml
+out/
+bin/
+.DS_Store
+gradle/
+build/
+*.log

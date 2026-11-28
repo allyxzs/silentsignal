@@ -1,0 +1,1 @@
+![Visualizador de frequências FFT](screenshot2.png)

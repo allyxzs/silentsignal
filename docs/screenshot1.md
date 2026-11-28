@@ -1,0 +1,1 @@
+![Tela principal - transmissão](screenshot1.png)

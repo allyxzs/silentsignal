@@ -1,3 +1,1 @@
-rootProject.name = 'silentsignal-android'
-
-include ':app'
+rootProject.name = 'silentsignal'

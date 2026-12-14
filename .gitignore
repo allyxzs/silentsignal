@@ -1,4 +1,5 @@
 target/
+build/
 *.class
 *.jar
 *.aar
@@ -7,7 +8,8 @@ target/
 *.iml
 out/
 bin/
+.gradle/
 .DS_Store
-gradle/
-build/
 *.log
+*.wav
+!docs/**/*.wav

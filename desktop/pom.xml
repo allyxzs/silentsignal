@@ -6,32 +6,21 @@
     <parent>
         <groupId>com.silentsignal</groupId>
         <artifactId>silentsignal</artifactId>
-        <version>1.0.0</version>
+        <version>2.0.0</version>
     </parent>
-
     <artifactId>silentsignal-desktop</artifactId>
     <name>SilentSignal Desktop</name>
-
     <dependencies>
         <dependency>
             <groupId>com.silentsignal</groupId>
             <artifactId>silentsignal-core</artifactId>
-            <version>1.0.0</version>
+            <version>2.0.0</version>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
         </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-fxml</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-media</artifactId>
-        </dependency>
     </dependencies>
-
     <build>
         <plugins>
             <plugin>

@@ -1,10 +1,13 @@
+// Build alternativo só do núcleo (o oficial é o Maven multi-módulo).
+// Na 1.0.0 ele apontava para src/main/java (inexistente) e para o
+// TarsosDSP, que nem está no Maven Central.
 plugins {
     id 'java'
     id 'application'
 }
 
 group = 'com.silentsignal'
-version = '1.0.0'
+version = '2.0.0'
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17
@@ -15,14 +18,21 @@ application {
     mainClass.set('com.silentsignal.core.App')
 }
 
+sourceSets {
+    main {
+        java.srcDirs = ['core/src/main/java']
+    }
+    test {
+        java.srcDirs = ['core/src/test/java']
+    }
+}
+
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    implementation 'be.tarsos.dsp:TarsosDSP:2.5'
-    implementation 'org.bouncycastle:bcprov-jdk18on:1.78'
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
 }
 
 test {

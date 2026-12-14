@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Esqueleto do app Android. Sem referências a recursos inexistentes
+     (a 1.0.0 apontava para @mipmap/ic_launcher e @style/AppTheme, que
+     nunca existiram no repositório). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.silentsignal.app">
 
@@ -7,15 +10,12 @@
 
     <application
         android:label="SilentSignal"
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
-        android:theme="@style/AppTheme">
+        android:theme="@android:style/Theme.Material.NoActionBar">
 
         <activity
-            android:name=".MainActivity"
+            android:name="com.silentsignal.android.MainActivity"
             android:exported="true"
-            android:label="SilentSignal"
-            android:theme="@style/AppTheme">
+            android:label="SilentSignal">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

@@ -1,58 +1,139 @@
 # SilentSignal — Comunicação por Sinais Acústicos
 
 <p align="center">
-  <img src="docs/logo.svg" width="180" alt="SilentSignal Logo">
+  <img src="docs/logo.svg" width="150" alt="SilentSignal — anéis de sonar com onda âmbar">
 </p>
 
-> Transmissão de pequenas mensagens e informações utilizando ondas sonoras emitidas pelos alto-falantes e captadas pelos microfones. Funciona sem rede, Bluetooth ou outros mecanismos convencionais.
+<p align="center">
+  <img alt="CI" src="https://github.com/allyxzs/silentsignal/actions/workflows/ci.yml/badge.svg">
+  <img alt="Versão" src="https://img.shields.io/badge/vers%C3%A3o-2.0.0-0b1026">
+  <img alt="Java" src="https://img.shields.io/badge/Java-17%2B-ed8b00">
+  <img alt="JavaFX" src="https://img.shields.io/badge/JavaFX-21-2dd4bf">
+  <img alt="Licença" src="https://img.shields.io/badge/licen%C3%A7a-MIT-green">
+</p>
 
-## Visão Geral
+> Mensagens pelo ar, sem rede: o texto vira tons FSK no alto-falante e volta
+> a ser texto no microfone do outro aparelho. Sem Wi-Fi, Bluetooth ou internet.
 
-SilentSignal é um aplicativo experimental que codifica mensagens em áudio e as decodifica no dispositivo receptor, permitindo comunicação ponto-a-ponto por sinais acústicos.
+<p align="center">
+  <img src="docs/assets/cover.png" width="92%" alt="Capa do SilentSignal com o espectrograma de uma transmissão real">
+</p>
 
-## Funcionalidades
+## Como funciona
 
-- Codificação de mensagens em áudio
-- Decodificação de sinais acústicos
-- Comunicação entre dispositivos
-- Correção de erros de transmissão (Reed-Solomon / Hamming)
-- Visualização de frequências (FFT em tempo real)
-- Testes de interferência ambiental
-- Verificação de integridade (CRC32 / SHA-256)
-- Criptografia opcional (AES-128)
-- Medição de alcance e velocidade
+O protocolo 2.0.0 transmite um quadro com sincronização, correção de erros e
+integridade — a 1.0.0 não tinha nada disso aplicado e o codificador e o
+decodificador nunca se entenderam (ver [CHANGELOG](CHANGELOG.md)).
 
-## Stack
+```
+[preâmbulo 700 Hz · 300 ms] [sync 0xD391 · 16 símbolos]
+[quadro em Hamming(7,4): versão | flags | tamanho | payload UTF-8 | CRC32]
+[silêncio · 120 ms]
+```
 
-- Java 17+
-- Java Sound API (`javax.sound.sampled`)
-- TarsosDSP (análise de áudio / FFT)
-- JavaFX (interface desktop)
-- Android (app móvel)
+- **Modulação FSK**: bit 0 = 1200 Hz, bit 1 = 2200 Hz, símbolo de 50 ms
+  (20 baud), fase contínua entre símbolos (sem cliques) e envelope suave.
+- **Correção de erros**: Hamming(7,4) corrige 1 bit invertido por grupo de 7;
+  o CRC32 do quadro detecta o resto. Silêncio e ruído geram erro claro,
+  nunca texto inventado.
+- **Sincronização**: o decodificador procura o preâmbulo, refina o início dos
+  símbolos pela palavra de sync e, se o preâmbulo tiver sido cortado, busca o
+  sync no áudio inteiro. Tolera silêncio inicial, ganho baixo, ruído, offset DC
+  e gravações a 48 kHz (reamostra para 44,1 kHz).
+- **Criptografia opcional**: AES-256-GCM com senha derivada via
+  PBKDF2-HMAC-SHA256 (600 mil iterações, sal e IV aleatórios por mensagem).
+- **Taxa útil**: ~1,43 bytes/s. Uma frase curta leva ~20 s; o limite é de
+  512 bytes UTF-8 por mensagem. É um canal de demonstração/estudo, não um
+  substituto de rede.
+
+<p align="center">
+  <img src="docs/assets/demo.gif" width="88%" alt="Espectrograma animado da transmissão de 'Olá! Só pelo ar'">
+</p>
+
+## Uso rápido (CLI)
+
+Requer JDK 17+ e Maven:
+
+```bash
+mvn -DskipTests package
+java -jar core/target/silentsignal-core-2.0.0.jar demo "Olá do SilentSignal!"
+java -jar core/target/silentsignal-core-2.0.0.jar encode "Olá! Só pelo ar 🔊" mensagem.wav
+java -jar core/target/silentsignal-core-2.0.0.jar decode mensagem.wav
+java -jar core/target/silentsignal-core-2.0.0.jar analyze mensagem.wav
+```
+
+O WAV gerado pode ser tocado em qualquer aparelho enquanto o receptor ouve.
+Para criptografar, passe `--key "senha"` ou defina `SILENTSIGNAL_KEY`
+(preferível: a senha não fica no histórico do shell) nos dois lados.
+
+<p align="center">
+  <img src="docs/assets/terminal.png" width="92%" alt="Saída real da CLI: demo, encode, decode e analyze">
+</p>
+
+## Desktop (JavaFX)
+
+```bash
+mvn -pl desktop -am javafx:run
+```
+
+A estação desktop transmite pelo alto-falante de verdade, ouve o microfone
+com parar de verdade, salva/decodifica WAV, mede o ruído ambiente (RMS em
+dBFS) e desenha o espectro FFT do sinal codificado.
+
+## O sinal por dentro
+
+<p align="center">
+  <img src="docs/assets/espectrograma.png" width="49%" alt="Espectrograma da transmissão real com os tons de 700, 1200 e 2200 Hz">
+  <img src="docs/assets/onda.png" width="49%" alt="Forma de onda na virada do preâmbulo de 700 Hz para os símbolos FSK">
+</p>
+
+As imagens acima foram geradas do WAV produzido pela própria CLI
+(`encode "Olá! Só pelo ar 🔊"`), sem desenho manual. Para gerar o GIF de um
+WAV seu: `python3 generate_gif.py mensagem.wav demo.gif "legenda"`
+(requer Pillow).
 
 ## Arquitetura
 
 ```
 silentsignal/
-├── core/        # Codificação/decodificação, correção de erros, criptografia
-├── desktop/     # App JavaFX
-├── android/     # App Android
-└── tests/       # Testes unitários
+├── core/        # Codec FSK, Hamming(7,4), CRC32/SHA-256, AES-GCM, FFT,
+│                # Goertzel, WAV, CLI — zero dependências externas
+├── desktop/     # Estação JavaFX (transmitir/ouvir/WAV/ruído/espectro)
+├── android/     # Constantes compartilhadas + esqueleto da MainActivity
+└── docs/        # Logo e assets do README
 ```
 
-## Capturas
+O núcleo não depende mais de TarsosDSP nem BouncyCastle: a 1.0.0 apontava
+para `be.tarsos.dsp:TarsosDSP:2.5`, artefato que não existe no Maven Central
+— o projeto nunca compilou via Maven. FFT, Goertzel e AES-GCM são
+implementados com a biblioteca padrão do Java.
 
-<p align="center">
-  <img src="docs/screenshot1.svg" width="46%" alt="Tela principal — transmissão">
-  <img src="docs/screenshot2.svg" width="46%" alt="Visualizador de frequências FFT">
-</p>
+## Testes
 
-<p align="center">
-  <img src="docs/demo.gif" width="70%" alt="Demonstração de transmissão acústica">
-</p>
+```bash
+mvn test        # ou: make verify (testes + demo de ida e volta)
+```
 
-> As capturas em `docs/` são geradas a partir do app em execução (`docs/ui-preview.html` mostra o mockup da interface).
+32 testes cobrem ida e volta (acentos/emoji, mensagem longa), ruído +
+silêncio inicial + ganho + offset DC, preâmbulo cortado, símbolo invertido
+corrigido pelo Hamming, criptografia (senha errada, adulteração, colisão por
+truncamento da 1.0.0), WAV estéreo float a 48 kHz, FFT, medidores e a CLI.
+
+## Limites honestos
+
+- **Velocidade**: 20 baud é lento de propósito (robustez em alto-falante e
+  microfone comuns). Mensagens longas levam minutos.
+- **Alcance**: depende do alto-falante, do microfone, do volume e do eco da
+  sala. A estimativa de alcance do código é grosseira; meça o ruído ambiente
+  antes (botão na estação desktop ou `analyze`).
+- **Android**: ainda é esqueleto — o núcleo é Java puro e roda no Android,
+  mas captura/reprodução (AudioRecord/AudioTrack) e a interface completa não
+  foram construídas. O módulo Maven compila só as constantes compartilhadas.
+- **Compatibilidade**: o protocolo 2.0.0 não conversa com a 1.0.0 (que, na
+  prática, não conversava nem consigo mesma).
+- A verificação automática cobre o caminho digital (PCM/WAV/ruído simulado);
+  alto-falante → ar → microfone de verdade depende do seu hardware.
 
 ## Licença
 
-MIT
+MIT — veja [LICENSE](LICENSE).
